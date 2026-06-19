@@ -1,0 +1,289 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+  <title>نوبت‌های من | پزشکیاب</title>
+
+  <!-- Main Content -->
+
+  <div class="header-bar">
+    <h1>نوبت‌های من</h1>
+    <div id="appsCount" class="count"></div>
+  </div>
+  <div id="cardsContainer" class="cards-grid"></div>
+
+  <nav class="mobile-nav">
+    <a href="profile.html">
+      <i class="fa-regular fa-user"></i>
+      <span>پروفایل</span>
+    </a>
+    <a href="index.html">
+      <i class="fa-solid fa-stethoscope"></i>
+      <span>پزشکان</span>
+    </a>
+    <a href="appointments.html">
+      <i class="fa-regular fa-calendar-days"></i>
+      <span>نوبت‌ها</span>
+    </a>
+    <a href="index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>خانه</span>
+    </a>
+  </nav>
+
+  <style>
+    .mobile-nav {
+      display: none; /* پیش‌فرض مخفی، فقط در موبایل نمایش داده می‌شود */
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: #ffffff;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+      z-index: 200;
+      padding: 0 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mobile-nav a {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .mobile-nav a.active {
+      color: var(--blue-main);
+    }
+    body {
+      /* فضای پایین برای نمایش منو */
+      padding-bottom: 70px;
+    }
+    /* فقط نمایش در موبایل */
+    @media (max-width: 900px) {
+      .mobile-nav {
+        display: flex;
+      }
+    }
+    :root {
+      --clr-bg: #f4f7ff;
+      --clr-card: #ffffff;
+      --clr-primary: #3b82f6;
+      --clr-primary-light: #e0f2ff;
+      --clr-text: #1e293b;
+      --clr-muted: #64748b;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      --transition: 0.3s ease;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Vazir, sans-serif;
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #246bff, #3b82f6);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-primary);
+      font-size: 18px;
+    }
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    
+    nav.top-nav-menu a.active {
+      color: #fff;
+      border-color: #fff;
+    }
+    .profile-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+    }
+    .profile-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--clr-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-primary);
+      font-size: 18px;
+    }
+    /* Main */
+    main {
+      flex: 1;
+      padding: 24px 16px;
+      max-width: 700px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .header-bar h1 {
+      font-size: 24px;
+      color: var(--clr-text);
+      font-weight: 700;
+    }
+    .header-bar .count {
+      font-size: 15px;
+      color: var(--clr-muted);
+    }
+    /* Grid of cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--clr-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    }
+    .card-header {
+      background: var(--clr-primary-light);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-header .avatar-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--clr-primary);
+    }
+    .card-header .info {
+      flex: 1;
+    }
+    .card-header .info .name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--clr-text);
+    }
+    .card-header .info .spec {
+      font-size: 13px;
+      color: var(--clr-muted);
+    }
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .datetime {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--clr-text);
+    }
+    .datetime i {
+      color: var(--clr-primary);
+    }
+    .btn-cancel {
+      align-self: flex-end;
+      background: #fef2f2;
+      color: #dc2626;
+      border: none;
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--transition), transform var(--transition);
+      cursor: pointer;
+    }
+    .btn-cancel:hover {
+      background: #fee2e2;
+      transform: translateY(-2px);
+    }
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--clr-muted);
+      font-size: 16px;
+    }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .header-bar h1 {
+        font-size: 20px;
+      }
+      nav.top-nav-menu {
+        display: none;
+      }
+    }
+    .top-nav-menu a.active {
+      color: var(--blue-main);
+      border-bottom: 2px solid var(--blue-main);
+      padding-bottom: 4px;
+    }
+  </style>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'JS/appointment.js' %}"></script>
+{% endblock %}

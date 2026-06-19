@@ -2,11 +2,235 @@
 {% load static %}
 
 {% block content %}
+  {% comment %} <title>جستجوی پزشک</title> {% endcomment %}
 
+  <div class="page-content">
+    <!-- Breadcrumb + count -->
+    <div class="breadcrumb-bar">
+      <div class="breadcrumb-items">
+        خانه
+        <i class="fa-solid fa-chevron-left" style="font-size: 9px; margin: 0 4px"></i>
+        <span>جستجوی پزشک</span>
+        <i class="fa-solid fa-chevron-left" style="font-size: 9px; margin: 0 4px"></i>
+        <span class="current">نتایج جستجو</span>
+      </div>
+      <div class="results-count">
+        نتایج جستجو: <strong id="doctorCount">126 پزشک</strong>
+      </div>
+    </div>
 
-<!-- محل نوشتن کدها -->
+    <!-- Title + view toggle -->
+    <div class="title-row">
+      <h1>جستجوی پزشک</h1>
+      <div class="view-toggle">
+        <select class="sort-select" id="sortSelect">
+          <option value="popular">محبوب‌ترین</option>
+          <option value="top-rated">بالاترین امتیاز</option>
+          <option value="experience">بیشترین تجربه</option>
+        </select>
+        <button id="gridViewBtn" class="active"><i class="fa-solid fa-table-cells-large"></i></button>
+        <button id="listViewBtn"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
 
+    <!-- Layout: Sidebar + Results -->
+    <div class="layout-row">
+      <!-- Filters -->
+      <aside>
+        <div class="filter-card">
+          <div class="filter-header">
+            <h2>فیلترها</h2>
+            <button id="clearFiltersBtn">
+              <i class="fa-solid fa-rotate-right"></i>
+              پاک کردن
+            </button>
+          </div>
 
+          <div class="filter-section">
+            <div class="filter-section-title">جستجو</div>
+            <input class="search-input-wrapper" type="text" id="searchInput" placeholder="نام یا تخصص یا شهر را وارد کنید…" style="width: 100%; padding: 8px; font-size: 14px" />
+            <div class="filter-section-title">تخصص</div>
+            <select class="filter-select" id="specialtyFilter">
+              <option value="">انتخاب تخصص</option>
+              <option value="قلب و عروق">قلب و عروق</option>
+              <option value="پوست و مو">پوست و مو</option>
+              <option value="کودکان">کودکان</option>
+            </select>
+          </div>
 
+          <div class="filter-section">
+            <div class="filter-section-title">شهر</div>
+            <select class="filter-select" id="cityFilter">
+              <option value="">انتخاب شهر</option>
+              <option value="تهران">تهران</option>
+              <option value="مشهد">مشهد</option>
+            </select>
+          </div>
 
+          <div class="filter-section">
+            <div class="filter-section-title">بیمه طرف قرارداد</div>
+            <select class="filter-select" id="insuranceFilter">
+              <option value="">انتخاب بیمه</option>
+              <option value="تأمین اجتماعی">تأمین اجتماعی</option>
+              <option value="سلامت">سلامت</option>
+            </select>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-section-title">جنسیت پزشک</div>
+            <div class="gender-row">
+              <label><input type="radio" name="gender" value="" checked />همه</label>
+              <label><input type="radio" name="gender" value="مرد" />مرد</label>
+              <label><input type="radio" name="gender" value="زن" />زن</label>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-section-title">حداقل امتیاز</div>
+            <div class="rating-row" id="ratingFilterRow">
+              <div class="rating-pill" data-rating="5">۵ ★</div>
+              <div class="rating-pill" data-rating="4">۴ ★</div>
+              <div class="rating-pill" data-rating="3">۳ ★</div>
+              <div class="rating-pill active" data-rating="0">همه</div>
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <button class="btn-primary-main" id="applyFiltersBtn">
+              <i class="fa-solid fa-filter"></i>
+              جستجو
+            </button>
+            <button class="btn-secondary-outline" id="toggleSidebarMobile" style="display: none">بستن فیلترها</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Results -->
+      <section class="results-wrapper">
+        <!-- Grid -->
+        <div id="doctorGrid" class="doctor-grid">
+          <!-- نمونه کارت پزشک -->
+          <div class="doctor-card" data-specialty="پوست و مو" data-city="تهران" data-insurance="تأمین اجتماعی" data-gender="زن" data-rating="4.8">
+            <div class="doctor-card-header">
+              <button class="bookmark-btn"><i class="fa-regular fa-bookmark"></i></button>
+              <div class="doctor-info">
+                <div class="doctor-avatar">
+                  <!-- تصویر -->
+                </div>
+                <span class="online-dot"></span>
+                <div class="doctor-name-row">
+                  <span class="doctor-name">دکتر سارا محمدی</span>
+                </div>
+                <div class="doctor-speciality">متخصص پوست و مو</div>
+                <div class="doctor-exp">۱۳ سال تجربه</div>
+                <div class="doctor-location">
+                  <i class="fa-solid fa-location-dot"></i>
+                  تهران، سعادت‌آباد
+                </div>
+              </div>
+              <div class="rating-badge">
+                ۴.۸
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn-times" data-doctor-id="1">
+                مشاهده زمان‌ها
+                <i class="fa-regular fa-calendar-days"></i>
+              </button>
+              <div class="next-icon">
+                <i class="fa-solid fa-chevron-left"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- چند کارت نمونه دیگر -->
+          <div class="doctor-card" data-specialty="قلب و عروق" data-city="تهران" data-insurance="سلامت" data-gender="مرد" data-rating="4.9">
+            <div class="doctor-card-header">
+              <button class="bookmark-btn"><i class="fa-regular fa-bookmark"></i></button>
+              <div class="doctor-info">
+                <div class="doctor-avatar"></div>
+                <span class="online-dot"></span>
+                <div class="doctor-name-row">
+                  <span class="doctor-name">دکتر علی رضایی</span>
+                </div>
+                <div class="doctor-speciality">متخصص قلب و عروق</div>
+                <div class="doctor-exp">۲۰ سال تجربه</div>
+                <div class="doctor-location">
+                  <i class="fa-solid fa-location-dot"></i>
+                  تهران، اندیشه
+                </div>
+              </div>
+              <div class="rating-badge">
+                ۴.۹
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn-times" data-doctor-id="2">
+                مشاهده زمان‌ها
+                <i class="fa-regular fa-calendar-days"></i>
+              </button>
+              <div class="next-icon">
+                <i class="fa-solid fa-chevron-left"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- می‌توانید بقیه کارت‌ها را مشابه اضافه کنید -->
+        </div>
+
+        <!-- List -->
+        <div id="doctorList" class="doctor-list">
+          <div class="doctor-card-list" data-specialty="قلب و عروق" data-city="تهران" data-insurance="سلامت" data-gender="مرد" data-rating="4.8">
+            <button class="bookmark-btn"><i class="fa-regular fa-bookmark"></i></button>
+            <div class="doctor-avatar"></div>
+            <div class="doctor-main">
+              <div class="doctor-name-row">
+                <span class="doctor-name">دکتر محمد رضایی</span>
+                <i class="fa-solid fa-circle-check" style="color: #2563eb; font-size: 14px"></i>
+              </div>
+              <div class="doctor-speciality">متخصص قلب و عروق</div>
+              <div class="doctor-location">
+                <i class="fa-solid fa-location-dot"></i>
+                تهران، سعادت‌آباد
+              </div>
+              <div style="margin-top: 4px; font-size: 11px; color: #f59e0b">
+                ★★★★★ ۴.۸
+                <span style="color: #94a3b8">(۱۴۶ نظر)</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <button class="btn-times" data-doctor-id="3">
+                مشاهده زمان‌ها
+                <i class="fa-regular fa-calendar-days"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav">
+    <a href="profile.html">
+      <i class="fa-regular fa-user"></i>
+      <span>پروفایل</span>
+    </a>
+    <a href="index.html">
+      <i class="fa-solid fa-stethoscope"></i>
+      <span>پزشکان</span>
+    </a>
+    <a href="appointments.html">
+      <i class="fa-regular fa-calendar-days"></i>
+      <span>نوبت‌ها</span>
+    </a>
+    <a href="index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>خانه</span>
+    </a>
+  </nav>
+{% endblock %}
+{% block extra_js %}
+  <script src="{% static 'js/home.js' %}"></script>
 {% endblock %}

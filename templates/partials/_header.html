@@ -1,1 +1,39 @@
 {% load static %}
+
+
+
+  <header class="top-nav">
+    <div class="top-nav-right">
+      <div class="brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <div class="brand-title">پزشکیاب</div>
+      </div>
+
+      <nav class="top-nav-menu d-none d-md-flex">
+        <a href="{% url 'home_page' %}" >جستجوی پزشک</a>
+        <a href="{% url 'appointment_page' %}" id="appointmentsLink">
+          <i class="fa-regular fa-calendar-days"></i> نوبت‌های من
+          <span id="appsCountHeader" class="badge bg-primary rounded-pill"></span>
+        </a>
+        <a href="#">مجله سلامت</a>
+        <a href="{% url 'contact_page' %}"><i class="fa-solid fa-phone"></i> تماس با ما</a>
+      </nav>
+    </div>
+  
+    <div class="top-nav-left">
+      <button class="notif-btn">
+        <span class="notif-dot"></span>
+        <i class="fa-regular fa-bell"></i>
+      </button>
+      <div class="profile-summary">
+        <div class="profile-avatar">
+          <!-- عکس دلخواه -->
+        </div>
+        <div class="profile-name">محمد احمدی</div>
+        <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: #94a3b8"></i>
+      </div>
+    </div>
+  </header>
+

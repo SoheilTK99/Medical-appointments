@@ -17,8 +17,15 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from home.views import home_view
+from appointment.views import appointment_view
+from contact.views import contact_view
+from django.views.generic import TemplateView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', home_view, name='home_page'),
+    path('appointment/', appointment_view, name='appointment_page'),
+    path('contact/', contact_view, name='contact_page'),
+    path("book/", TemplateView.as_view(template_name="book.html"), name="book"),
+
 ]
