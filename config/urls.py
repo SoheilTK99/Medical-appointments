@@ -20,6 +20,8 @@ from home.views import home_view
 from appointment.views import appointment_view
 from contact.views import contact_view
 from django.views.generic import TemplateView
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -27,5 +29,9 @@ urlpatterns = [
     path('appointment/', appointment_view, name='appointment_page'),
     path('contact/', contact_view, name='contact_page'),
     path("book/", TemplateView.as_view(template_name="book.html"), name="book"),
+    path('auth/', TemplateView.as_view(template_name="login.html"), name='auth'),
+    path('profile/', TemplateView.as_view(template_name="profile.html"), name='profile'),
 
 ]
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

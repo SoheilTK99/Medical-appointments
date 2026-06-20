@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const doctorId = btn.dataset.doctorId;
             // توجه: در آینده این را به URL جنگو تغییر می‌دهیم
-            window.location.href = `/booking/?doctorId=${encodeURIComponent(doctorId || '')}`;
+            window.location.href = `/book/?doctorId=${encodeURIComponent(doctorId || '')}`;
         });
     });
 

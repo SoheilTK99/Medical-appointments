@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block content %}
-  {% comment %} <title>جستجوی پزشک</title> {% endcomment %}
+  <title>جستجوی پزشک</title>
 
   <div class="page-content">
     <!-- Breadcrumb + count -->
@@ -109,75 +109,50 @@
       <section class="results-wrapper">
         <!-- Grid -->
         <div id="doctorGrid" class="doctor-grid">
-          <!-- نمونه کارت پزشک -->
-          <div class="doctor-card" data-specialty="پوست و مو" data-city="تهران" data-insurance="تأمین اجتماعی" data-gender="زن" data-rating="4.8">
-            <div class="doctor-card-header">
-              <button class="bookmark-btn"><i class="fa-regular fa-bookmark"></i></button>
-              <div class="doctor-info">
-                <div class="doctor-avatar">
-                  <!-- تصویر -->
-                </div>
-                <span class="online-dot"></span>
-                <div class="doctor-name-row">
-                  <span class="doctor-name">دکتر سارا محمدی</span>
-                </div>
-                <div class="doctor-speciality">متخصص پوست و مو</div>
-                <div class="doctor-exp">۱۳ سال تجربه</div>
-                <div class="doctor-location">
-                  <i class="fa-solid fa-location-dot"></i>
-                  تهران، سعادت‌آباد
-                </div>
-              </div>
-              <div class="rating-badge">
-                ۴.۸
-                <i class="fa-solid fa-star"></i>
-              </div>
-            </div>
-            <div class="card-footer">
-              <button class="btn-times" data-doctor-id="1">
-                مشاهده زمان‌ها
-                <i class="fa-regular fa-calendar-days"></i>
-              </button>
-              <div class="next-icon">
-                <i class="fa-solid fa-chevron-left"></i>
-              </div>
-            </div>
-          </div>
+          {% for doctor in doctors %}
+            <div class="doctor-card" data-specialty="{{ doctor.specialty }}" data-city="{{ doctor.city }}" data-insurance="{{ doctor.insurance }}" data-gender="{{ doctor.gender }}" data-rating="{{ doctor.rating }}">
+              <div class="doctor-card-header">
+                <button class="bookmark-btn"><i class="fa-regular fa-bookmark"></i></button>
 
-          <!-- چند کارت نمونه دیگر -->
-          <div class="doctor-card" data-specialty="قلب و عروق" data-city="تهران" data-insurance="سلامت" data-gender="مرد" data-rating="4.9">
-            <div class="doctor-card-header">
-              <button class="bookmark-btn"><i class="fa-regular fa-bookmark"></i></button>
-              <div class="doctor-info">
-                <div class="doctor-avatar"></div>
-                <span class="online-dot"></span>
-                <div class="doctor-name-row">
-                  <span class="doctor-name">دکتر علی رضایی</span>
-                </div>
-                <div class="doctor-speciality">متخصص قلب و عروق</div>
-                <div class="doctor-exp">۲۰ سال تجربه</div>
-                <div class="doctor-location">
-                  <i class="fa-solid fa-location-dot"></i>
-                  تهران، اندیشه
-                </div>
-              </div>
-              <div class="rating-badge">
-                ۴.۹
-                <i class="fa-solid fa-star"></i>
-              </div>
-            </div>
-            <div class="card-footer">
-              <button class="btn-times" data-doctor-id="2">
-                مشاهده زمان‌ها
-                <i class="fa-regular fa-calendar-days"></i>
-              </button>
-              <div class="next-icon">
-                <i class="fa-solid fa-chevron-left"></i>
-              </div>
-            </div>
-          </div>
+                <div class="doctor-info">
+                  <div class="doctor-avatar">
+                    <img src="{{ doctor.image.url }}" alt="{{ doctor.name }}" />
+                  </div>
 
-          <!-- می‌توانید بقیه کارت‌ها را مشابه اضافه کنید -->
+                  <span class="online-dot"></span>
+
+                  <div class="doctor-name-row">
+                    <span class="doctor-name">{{ doctor.name }}</span>
+                  </div>
+
+                  <div class="doctor-speciality">{{ doctor.get_expertise_display }}</div>
+
+                  <div class="doctor-exp">{{ doctor.history }} سال تجربه</div>
+
+                  <div class="doctor-location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    {{ doctor.city }} ، {{ doctor.address }}
+                  </div>
+                </div>
+
+                <div class="rating-badge">
+                  {{ doctor.rate }}
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <button class="btn-times" data-doctor-id="{{ doctor.id }}">
+                  مشاهده زمان‌ها
+                  <i class="fa-regular fa-calendar-days"></i>
+                </button>
+
+                <div class="next-icon">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
         </div>
 
         <!-- List -->
