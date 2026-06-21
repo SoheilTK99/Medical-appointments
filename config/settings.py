@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'home',
     'appointment',
     'contact',
+    'book',
 ]
 
 MIDDLEWARE = [

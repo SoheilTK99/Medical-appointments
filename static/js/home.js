@@ -137,15 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ۵. هدایت به صفحه رزرو (استفاده از ساختار URL جنگو در صورت لزوم)
-    document.querySelectorAll('.btn-times').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const doctorId = btn.dataset.doctorId;
-            // توجه: در آینده این را به URL جنگو تغییر می‌دهیم
-            window.location.href = `/book/?doctorId=${encodeURIComponent(doctorId || '')}`;
-        });
-    });
+
 
     // اجرای اولیه فیلتر
     applyFilters();
